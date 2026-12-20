@@ -25,7 +25,7 @@
 | 11 | Performance & optimization | **Complete** | Route-level lazy loading (`TimelinePage`, `ExplorePage`, `FoundationStubPage`), `useCallback` stable handlers for `React.memo(ContentCard)`, vendor chunk splitting |
 | 12 | UI/UX polish & consistency | **Complete (Core Routes)** | Dynamic upcoming release year span on Dashboard, singular/plural labels, `Chronological Slot` accuracy, consistent tokens across light/dark/system themes |
 | 13 | Production readiness & verification | **Complete** | Decision: **`READY WITH DOCUMENTED LIMITATIONS`** (`PHASE_13_PRODUCTION_READINESS_REPORT.md`, `DEPLOYMENT_GUIDE.md`) |
-| 14 | Final local Git commit | **In Progress** | Local commit only on `main` (**no `git push`**); hash recorded in `PHASE_14_FINAL_COMMIT_REPORT.md` |
+| 14 | Final local Git commit | **Complete** | Local commit `c30c5f8` (`chore(release): finalize Marvel Viewing Manager v2.0.0-alpha.1`) + docs commit `9b9bc11` on `main` (**not pushed**) |
 
 ---
 
@@ -41,7 +41,25 @@
 
 ---
 
-## 3. Recommended Next Release (`v2.0.0`)
+## 3. Git Finalization
+
+- **Branch:** `main`
+- **Release Commit:** `c30c5f8c05847407e35d33dce0a8f20b1515a9f6` (`c30c5f8`) — `chore(release): finalize Marvel Viewing Manager v2.0.0-alpha.1`
+- **Docs Commit:** `9b9bc11` — `docs(release): add Phase 14 final commit report`
+- **Remote Push Status:** **Not pushed** (local commits only; `origin` is `https://github.com/BonyKoshy/Marvel_Multiverse_Timeline.git`)
+- **Working-Tree Status:** Clean
+
+---
+
+## 4. Final Decision (Section 7.G)
+
+**`PROJECT COMPLETE WITH DOCUMENTED LIMITATIONS`**
+
+All mandatory build, data-integrity, security, persistence/migration, backup, core workflow, and local Git finalization gates pass. `/statistics` (Phase 6 charts UI) and `/settings` (backup/export/preferences UI) remain intentionally stubbed on `FoundationStubPage`, and preview testing ran in Chromium only.
+
+---
+
+## 5. Recommended Next Release (`v2.0.0`)
 
 1. Implement `/statistics` charts & insights UI (Phase 6) reading from `viewingEvents` and `CATALOG`.
 2. Implement `/settings` UI exposing existing `src/db/backup.ts` export/preview/restore, `customEntries` CRUD, preferences, and progress reset controls.

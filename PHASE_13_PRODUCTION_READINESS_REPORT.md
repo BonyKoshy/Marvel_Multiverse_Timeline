@@ -59,7 +59,19 @@ Two informational Rollup warnings were emitted inside `node_modules/zod/v4/core/
 
 ---
 
-## 4. Documented Limitations & Risks
+## 4. Browser Compatibility, Performance & Edge-Case Summary
+
+| Area | Verification Status | Evidence / Honest Scope |
+| --- | --- | --- |
+| Chromium (production preview `127.0.0.1:4179`) | **Verified** | Desktop `1440×900` & mobile `320×568` rendered cleanly; `0` console/page errors; `0` horizontal overflow |
+| Edge / Firefox / Safari | **Not tested** | Standard modern ES/IndexedDB/CSS APIs used (`vite` build target defaults); manual runs not performed in this environment |
+| Error & edge-case coverage | **Verified (automated)** | Covered in `tests/catalog.test.ts` (bad dates, duplicate IDs, year mismatch), `tests/backup.test.ts` (invalid/unsupported backups, integrity digest), `tests/migration.test.ts` (malformed legacy data), `tests/selectors.test.ts` (missing chronology, empty search/filters, special characters), and `tests/ui-integration.test.tsx` (write-failure error toast) |
+| Performance & bundle splitting | **Verified (build-time)** | Route-level lazy loading (`TimelinePage`, `ExplorePage`, `FoundationStubPage`) and `useCallback` stable handlers for `React.memo(ContentCard)`; no fabricated Lighthouse score reported |
+| Release blockers remaining | **None** | Zero critical/high security vulnerabilities, zero test/build/typecheck/lint failures, zero data-integrity defects |
+
+---
+
+## 5. Documented Limitations & Risks
 
 1. **Stubbed UI Routes:** `/statistics` (Phase 6 charts UI) and `/settings` (backup export/import/reset UI) render `FoundationStubPage`. All persistence/backup APIs exist in `src/db/`.
 2. **Browser Coverage:** Production preview verification was executed in Chromium only (`127.0.0.1:4179`, desktop `1440×900` and mobile `320×568`). Safari/Firefox/iOS VoiceOver/NVDA manual testing was not performed in this environment.
@@ -70,6 +82,6 @@ Two informational Rollup warnings were emitted inside `node_modules/zod/v4/core/
 
 ---
 
-## 5. Deployment Reference
+## 6. Deployment Reference
 
 See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for build commands, SPA rewrite rules (`public/_redirects`), recommended CSP/security headers, and post-deployment checks.
