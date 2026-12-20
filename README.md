@@ -33,6 +33,10 @@ A local-first, productivity-oriented React + TypeScript application for tracking
 
 ```text
 MCU/
+├── docs/                          # Organized specs, phase reports, and release docs (see docs/README.md)
+│   ├── specs/                     # Product, design, UX, architecture & migration specs
+│   ├── phases/                    # Phase 0–12 audits and implementation reports
+│   └── release/                   # Deployment guide, Phase 13–14 & final completion reports
 ├── public/                        # Static SPA redirects and favicon
 ├── src/
 │   ├── app/                       # App providers, router, CatalogDataProvider, ThemeProvider
@@ -58,7 +62,7 @@ MCU/
 ├── scripts/                       # Legacy conversion & release metadata enrichment scripts
 ├── tests/                         # Vitest unit, DB, migration, backup, enrichment & UI integration tests
 ├── data.js                        # Preserved legacy baseline dataset (179 entries)
-└── PROJECT_AUDIT.md / PHASE_*     # Phase 0–4.5 audit, architecture, validation & implementation reports
+└── README.md                      # Project overview & quick start
 ```
 
 ---
@@ -92,4 +96,4 @@ npm run preview
 
 ## Deployment
 
-This app is a static client-side Single Page Application (SPA) built to `dist/` with `npm run build` (`vite build`). Route-level code splitting is enabled for `/timeline`, `/explore`, and `/statistics`/`/settings` stubs. See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for hosting instructions, SPA rewrite rules (`public/_redirects`), and verification steps.
+This app is a static client-side Single Page Application (SPA) built to `dist/` with `npm run build` (`vite build`). Route-level code splitting is enabled for `/timeline`, `/explore`, and `/statistics`/`/settings` stubs. See [DEPLOYMENT_GUIDE.md](docs/release/DEPLOYMENT_GUIDE.md) for hosting instructions, SPA rewrite rules (`public/_redirects`), and verification steps. Full project documentation is indexed in [docs/README.md](docs/README.md).

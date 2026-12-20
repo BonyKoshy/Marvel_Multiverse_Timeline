@@ -15,7 +15,7 @@
 
 ## 2. Environment Variables
 
-No runtime secrets or backend API keys are required. See [.env.example](.env.example) for reference. All user data lives locally in the browser's IndexedDB (`marvel-multiverse-tracker` `v2`) with read-only legacy `localStorage` migration support.
+No runtime secrets or backend API keys are required. See [.env.example](../../.env.example) for reference. All user data lives locally in the browser's IndexedDB (`marvel-multiverse-tracker` `v2`) with read-only legacy `localStorage` migration support.
 
 ---
 
