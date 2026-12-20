@@ -1,4 +1,4 @@
-// js/main.js - Marvel Multiverse Holo-Database (Doomsday Edition)
+// js/main.js - Marvel Multiverse Holo-Database
 document.addEventListener("DOMContentLoaded", () => {
   // --- STATE MANAGEMENT ---
   let decadeChart = null;
@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let sortAscending = true;
   let unwatchedOnly = false;
   let watchedItems = JSON.parse(localStorage.getItem("watchedItems")) || {};
-  let autoDockTimeout = null;
 
   // --- SELECTORS ---
   // Timeline & Counters
@@ -50,23 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "mobile-unwatched-toggle",
   );
 
-  // Doomsday Modal & Header Pill Selectors
-  const doomsdayModalBackdrop = document.getElementById(
-    "doomsday-modal-backdrop",
-  );
-  const closeDoomsdayModalBtn = document.getElementById(
-    "close-doomsday-modal-btn",
-  );
-  const minimizeDoomsdayModalBtn = document.getElementById(
-    "minimize-doomsday-modal-btn",
-  );
-  const doomsdayTriggerBtn = document.getElementById("doomsday-trigger-btn");
-  const doomHeaderCountdown = document.getElementById("doom-header-countdown");
-  const doomModalDays = document.getElementById("doom-modal-days");
-  const doomModalHours = document.getElementById("doom-modal-hours");
-  const doomModalMinutes = document.getElementById("doom-modal-minutes");
-  const doomModalSeconds = document.getElementById("doom-modal-seconds");
-
   // Theme & Analytics Selectors
   const darkModeToggle = document.getElementById("dark-mode-toggle");
   const themeToggleDarkIcon = document.getElementById("theme-toggle-dark-icon");
@@ -105,8 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return `<svg class="${extraClasses}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
       case "globe":
         return `<svg class="${extraClasses}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
-      case "lock":
-        return `<svg class="${extraClasses}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
       case "arrow-up":
         return `<svg class="${extraClasses}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`;
       case "arrow-down":
@@ -144,164 +124,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- INITIALIZATION ---
   function init() {
     initDarkMode();
-    initDoomsdayTimer();
-    initDoomsdayModalLifecycle();
     initAnalyticsToggle();
     populateFilters();
     setupEventListeners();
     createCharts();
     applyFilters();
-  }
 
-  // ==========================================================
-  // 1. DOOMSDAY POPUP & COUNTDOWN
-  // ==========================================================
-  const DOOMSDAY_TARGET = new Date("2026-12-18T00:00:00Z").getTime();
-  let wasDoomsdayReleased = new Date().getTime() >= DOOMSDAY_TARGET;
-
-  function initDoomsdayTimer() {
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = DOOMSDAY_TARGET - now;
-
-      if (distance <= 0) {
-        if (doomModalDays) doomModalDays.textContent = "00";
-        if (doomModalHours) doomModalHours.textContent = "00";
-        if (doomModalMinutes) doomModalMinutes.textContent = "00";
-        if (doomModalSeconds) doomModalSeconds.textContent = "00";
-        if (doomHeaderCountdown) doomHeaderCountdown.textContent = "NOW";
-
-        // Automatically unlock the Doomsday checkbox when target is reached
-        if (!wasDoomsdayReleased) {
-          wasDoomsdayReleased = true;
-          applyFilters();
-        }
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-      );
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      if (doomModalDays) doomModalDays.textContent = days.toLocaleString();
-      if (doomModalHours)
-        doomModalHours.textContent = String(hours).padStart(2, "0");
-      if (doomModalMinutes)
-        doomModalMinutes.textContent = String(minutes).padStart(2, "0");
-      if (doomModalSeconds)
-        doomModalSeconds.textContent = String(seconds).padStart(2, "0");
-
-      if (doomHeaderCountdown)
-        doomHeaderCountdown.textContent = `${days}d ${hours}h`;
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  }
-
-  function openDoomsdayModal() {
-    if (doomsdayModalBackdrop) {
-      if (autoDockTimeout) clearTimeout(autoDockTimeout);
-      const modalCard = document.getElementById("doomsday-modal-card");
-      if (modalCard) {
-        modalCard.classList.remove("docking");
-        modalCard.style.removeProperty("--dock-x");
-        modalCard.style.removeProperty("--dock-y");
-      }
-      doomsdayModalBackdrop.classList.add("active");
-    }
-  }
-
-  function closeDoomsdayModal() {
-    if (doomsdayModalBackdrop) {
-      doomsdayModalBackdrop.classList.remove("active");
-    }
-  }
-
-  function dockDoomsdayModal() {
-    if (!doomsdayModalBackdrop || !doomsdayTriggerBtn) {
-      closeDoomsdayModal();
-      return;
-    }
-    const modalCard = document.getElementById("doomsday-modal-card");
-    if (!modalCard) {
-      closeDoomsdayModal();
-      return;
-    }
-
-    // Calculate translation vector from center of modal to center of trigger button
-    const modalRect = modalCard.getBoundingClientRect();
-    const triggerRect = doomsdayTriggerBtn.getBoundingClientRect();
-
-    const modalCenterX = modalRect.left + modalRect.width / 2;
-    const modalCenterY = modalRect.top + modalRect.height / 2;
-    const triggerCenterX = triggerRect.left + triggerRect.width / 2;
-    const triggerCenterY = triggerRect.top + triggerRect.height / 2;
-
-    const deltaX = triggerCenterX - modalCenterX;
-    const deltaY = triggerCenterY - modalCenterY;
-
-    modalCard.style.setProperty("--dock-x", `${deltaX}px`);
-    modalCard.style.setProperty("--dock-y", `${deltaY}px`);
-    modalCard.classList.add("docking");
-
-    setTimeout(() => {
-      closeDoomsdayModal();
-      modalCard.classList.remove("docking");
-      modalCard.style.removeProperty("--dock-x");
-      modalCard.style.removeProperty("--dock-y");
-
-      // Visual feedback: flash/ping the header pill to acknowledge receipt
-      doomsdayTriggerBtn.classList.add("dock-received");
-      setTimeout(() => {
-        doomsdayTriggerBtn.classList.remove("dock-received");
-      }, 1100);
-    }, 420);
-  }
-
-  function initDoomsdayModalLifecycle() {
-    // Show modal when the page loads at first, then shrinks to the header pill
-    setTimeout(() => {
-      openDoomsdayModal();
-      autoDockTimeout = setTimeout(() => {
-        dockDoomsdayModal();
-      }, 4000);
-    }, 350);
-
-    // Modal triggers
-    if (doomsdayTriggerBtn) {
-      doomsdayTriggerBtn.addEventListener("click", openDoomsdayModal);
-    }
-    if (closeDoomsdayModalBtn) {
-      closeDoomsdayModalBtn.addEventListener("click", dockDoomsdayModal);
-    }
-    if (minimizeDoomsdayModalBtn) {
-      minimizeDoomsdayModalBtn.addEventListener("click", dockDoomsdayModal);
-    }
-
-    // Close/dock on backdrop click
-    if (doomsdayModalBackdrop) {
-      doomsdayModalBackdrop.addEventListener("click", (e) => {
-        if (e.target === doomsdayModalBackdrop) {
-          dockDoomsdayModal();
-        }
-      });
-    }
-
-    // Close on Escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        dockDoomsdayModal();
         closeMobileDrawer();
       }
     });
   }
 
   // ==========================================================
-  // 2. THEME & DISPLAY PREFERENCES
+  // 1. THEME & DISPLAY PREFERENCES
   // ==========================================================
   function initDarkMode() {
     const savedTheme = localStorage.getItem("color-theme");
@@ -353,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 3. FILTER POPULATION (DESKTOP & MOBILE)
+  // 2. FILTER POPULATION (DESKTOP & MOBILE)
   // ==========================================================
   function getUniqueValues(key) {
     const values = marvelData.map((item) => item[key]);
@@ -411,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 4. TIMELINE RENDERING
+  // 3. TIMELINE RENDERING
   // ==========================================================
   function renderTimeline(items) {
     timelineContainer.innerHTML = "";
@@ -427,8 +264,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Group items by Era with clean headers
     let currentEra = null;
-    const now = new Date().getTime();
-    const isDoomsdayReleased = now >= DOOMSDAY_TARGET;
 
     items.forEach((item) => {
       if (item.era !== currentEra) {
@@ -451,7 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Render Card
       const isWatched = !!watchedItems[item.title];
-      const isDoomsday = item.title.includes("Doomsday");
       const iconSvg = getSvgIcon(
         getTypeIconName(item.type),
         "w-3 h-3 flex-shrink-0",
@@ -464,22 +298,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "globe",
         "w-3 h-3 flex-shrink-0 text-slate-400",
       );
-      const lockSvg = getSvgIcon(
-        "lock",
-        "w-3 h-3 flex-shrink-0 text-emerald-500",
-      );
 
-      // Right action: LOCKED indicator for unreleased Doomsday, or Checkbox when released
-      let rightActionHTML = "";
-      if (isDoomsday && !isDoomsdayReleased) {
-        rightActionHTML = `
-          <div class="flex items-center gap-1 px-2 py-0.5 rounded-sm bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-tech font-bold text-[11px] tracking-wider select-none" title="Classified until theatrical premiere (December 18, 2026)">
-            ${lockSvg}
-            <span>LOCKED</span>
-          </div>
-        `;
-      } else {
-        rightActionHTML = `
+      // Right action: Watched Checkbox
+      const rightActionHTML = `
           <label class="cursor-pointer" title="Mark as Watched">
             <input
               type="checkbox"
@@ -489,7 +310,6 @@ document.addEventListener("DOMContentLoaded", () => {
             />
           </label>
         `;
-      }
 
       const cardDiv = document.createElement("div");
       cardDiv.className = "timeline-item";
@@ -519,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 5. PROGRESS & CLEARANCE LEVEL
+  // 4. PROGRESS & CLEARANCE LEVEL
   // ==========================================================
   function updateProgress() {
     const total = marvelData.length;
@@ -557,7 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 6. CHARTS (DOOMSDAY EMERALD / TITANIUM PALETTE)
+  // 5. CHARTS (EMERALD / TITANIUM PALETTE)
   // ==========================================================
   function createCharts() {
     const isDark = document.documentElement.classList.contains("dark");
@@ -711,7 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 7. FILTER APPLICATION
+  // 6. FILTER APPLICATION
   // ==========================================================
   function updateSortButton() {
     if (!sortOrderToggle) return;
@@ -786,7 +606,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 8. MOBILE DRAWER HANDLING
+  // 7. MOBILE DRAWER HANDLING
   // ==========================================================
   function openMobileDrawer() {
     if (mobileDrawerBackdrop) {
@@ -803,7 +623,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================================
-  // 9. EVENT LISTENERS
+  // 8. EVENT LISTENERS
   // ==========================================================
   function setupEventListeners() {
     // Dark mode toggle
@@ -918,21 +738,10 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Watched Checkbox & Card Click
+    // Watched Checkbox Click
     timelineContainer.addEventListener("click", (e) => {
       const card = e.target.closest(".timeline-card");
       const checkbox = e.target.closest(".watched-checkbox");
-
-      // If user clicked Avengers: Doomsday card (outside checkbox), open the Doomsday modal!
-      if (
-        card &&
-        !checkbox &&
-        card.dataset.title &&
-        card.dataset.title.includes("Doomsday")
-      ) {
-        openDoomsdayModal();
-        return;
-      }
 
       if (!checkbox) return;
 

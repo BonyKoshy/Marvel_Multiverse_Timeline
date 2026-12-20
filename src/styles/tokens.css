@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Design Token System — Marvel Multiverse Viewing Tracker
+   Single source of truth for Light & Dark themes, typography, spacing,
+   radii, borders, elevation, semantic status colors, and focus indicators.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography Families */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Typography Scale */
+  --text-display: 1.75rem;       /* 28px */
+  --text-page-title: 1.375rem;   /* 22px */
+  --text-section-title: 0.9375rem; /* 15px */
+  --text-card-title: 0.875rem;   /* 14px */
+  --text-body: 0.875rem;         /* 14px */
+  --text-meta: 0.75rem;          /* 12px */
+  --text-label: 0.6875rem;       /* 11px */
+  --text-numeric: 0.8125rem;     /* 13px */
+
+  /* Layout Dimensions */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+  --topbar-height: 56px;
+  --topbar-height-mobile: 52px;
+  --bottom-nav-height: 64px;
+  --content-max-width: 1200px;
+  --drawer-width: 420px;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 9999px;
+
+  /* Surfaces (Light) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f5f9;
+  --bg-surface-elevated: #ffffff;
+  --bg-overlay: rgba(15, 23, 42, 0.45);
+
+  /* Borders (Light) */
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  /* Text (Light — WCAG 2.2 AA verified >= 4.5:1 across surface & subtle) */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #525e70;
+  --text-disabled: #94a3b8;
+
+  /* Accent: Restrained Marvel Crimson (Light) */
+  --accent-primary: #c81e1e;
+  --accent-hover: #a51818;
+  --accent-subtle: #fef2f2;
+  --accent-text: #ffffff;
+  --focus-ring: #dc2626;
+
+  /* Semantic Status (Light) */
+  --status-complete-bg: #ecfdf5;
+  --status-complete-text: #047857;
+  --status-complete-border: #a7f3d0;
+
+  --status-progress-bg: #eff6ff;
+  --status-progress-text: #1d4ed8;
+  --status-progress-border: #bfdbfe;
+
+  --status-upcoming-bg: #fffbeb;
+  --status-upcoming-text: #b45309;
+  --status-upcoming-border: #fde68a;
+
+  --status-announced-bg: #f1f5f9;
+  --status-announced-text: #475569;
+  --status-announced-border: #cbd5e1;
+
+  --status-danger: #b91c1c;
+  --status-danger-subtle: #fef2f2;
+
+  /* Elevation (Light) */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-modal: 0 16px 40px rgba(15, 23, 42, 0.22);
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (Dark) */
+  --bg-canvas: #0b0d12;
+  --bg-surface: #12151c;
+  --bg-surface-subtle: #191d26;
+  --bg-surface-elevated: #1a1f2a;
+  --bg-overlay: rgba(0, 0, 0, 0.65);
+
+  /* Borders (Dark) */
+  --border-subtle: #232836;
+  --border-default: #2f3647;
+  --border-strong: #465066;
+
+  /* Text (Dark — WCAG 2.2 AA verified >= 4.5:1 across surface & subtle) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-disabled: #64748b;
+
+  /* Accent: Restrained Marvel Crimson (Dark) */
+  --accent-primary: #e03131;
+  --accent-hover: #ef4444;
+  --accent-subtle: rgba(224, 49, 49, 0.14);
+  --accent-text: #ffffff;
+  --focus-ring: #f87171;
+
+  /* Semantic Status (Dark) */
+  --status-complete-bg: rgba(16, 185, 129, 0.14);
+  --status-complete-text: #34d399;
+  --status-complete-border: rgba(16, 185, 129, 0.3);
+
+  --status-progress-bg: rgba(59, 130, 246, 0.14);
+  --status-progress-text: #60a5fa;
+  --status-progress-border: rgba(59, 130, 246, 0.3);
+
+  --status-upcoming-bg: rgba(245, 158, 11, 0.14);
+  --status-upcoming-text: #fbbf24;
+  --status-upcoming-border: rgba(245, 158, 11, 0.3);
+
+  --status-announced-bg: rgba(148, 163, 184, 0.12);
+  --status-announced-text: #94a3b8;
+  --status-announced-border: rgba(148, 163, 184, 0.25);
+
+  --status-danger: #f87171;
+  --status-danger-subtle: rgba(239, 68, 68, 0.14);
+
+  /* Elevation (Dark) */
+  --shadow-card: none;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6);
+}

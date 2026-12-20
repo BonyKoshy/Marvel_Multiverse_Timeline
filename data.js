@@ -1219,6 +1219,14 @@ const marvelData = [
   },
   {
     era: "Multiverse Saga",
+    title: "Logan",
+    type: "Film",
+    universe: "Earth-17315",
+    year: "2029",
+    startYear: 2029,
+  },
+  {
+    era: "Multiverse Saga",
     title: "Deadpool & Wolverine",
     type: "Film",
     universe: "Multiverse",
@@ -1440,13 +1448,5 @@ const marvelData = [
     universe: "Earth-616",
     year: "2028–2029",
     startYear: 2028,
-  },
-  {
-    era: "Multiverse Saga",
-    title: "Logan",
-    type: "Film",
-    universe: "Earth-17315",
-    year: "2029",
-    startYear: 2029,
   },
 ];

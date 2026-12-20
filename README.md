@@ -1,81 +1,95 @@
-# 🛰️ MARVEL MULTIVERSE TIMELINE — DOOMSDAY EDITION
+# Marvel Multiverse Viewing Tracker
 
-![Marvel Multiverse Holo-Database Banner](images/my_banner.jpg)
-
-[![Netlify Status](https://api.netlify.com/api/v1/badges/25155d2c-8c54-4d17-a543-65234e4d4b7b/deploy-status)](https://app.netlify.com/projects/marvelmultiversetimeline/deploys)
+A local-first, productivity-oriented React + TypeScript application for tracking viewing progress across **179 canonical Marvel entries** (films, television series, animated series, shorts, specials, digital series, and tie-in comics), enriched with verified US release-date metadata.
 
 ---
 
-## 🕶️ Welcome, Agent of S.H.I.E.L.D.
+## Current Features (Phases 2–13)
 
-You have been granted **Level 7 Clearance** to access the **Marvel Multiverse Holo-Database (Doomsday Edition)**.  
-Cross-referenced against Marvel Studios' _The Marvel Cinematic Universe: An Official Timeline_ and the Disney+ Complete Timeline order, this terminal tracks the canonical multi-reality chronology across the multiverse.
-
-- Track **179 canonical films, live-action series, animation, one-shots, and tie-in comics**
-- Monitor reality sectors (**Earth-616, Earth-10005, Earth-92131, Earth-1610B, Earth-688B…**)
-- Live **Incursion Warning & Doomsday Countdown** to _Avengers: Doomsday_ (December 18, 2026)
-- Multi-format tactical filters with responsive mobile drawer support
-
-![Marvel Multiverse Portal](images/Temporal_Loom.webp)
-
----
-
-## 🚀 Mission Protocols (Key Features)
-
-### ⏱️ Avengers: Doomsday Incursion Protocol
-
-- Interactive temporal modal displaying a real-time countdown to December 18, 2026.
-- Automatically docks into the header pill on acknowledgement and expands on command.
-- Clicking the _Avengers: Doomsday_ timeline card instantly summons the protocol HUD.
-
-### 🗓️ Chronologically Accurate Canon Stream
-
-- 179 verified entries arranged monotonically by canonical in-universe timeframe.
-- Accurately sequences post-credits splits, Marvel Television canon (_Agents of S.H.I.E.L.D._, _Daredevil_, _The Punisher_, _Cloak & Dagger_, _Runaways_), Prelude tie-ins, and Multiverse incursions (_Deadpool & Wolverine_, _Spider-Verse_).
-
-### 🎛️ Tactical Multi-Select Filtering
-
-- **Multi-Select Media Formats**: Filter simultaneously by multiple formats (e.g., Films + TV Series + Specials).
-- **Era / Saga Selector**: Foundations, Phase One through Phase Six, The Multiverse Saga.
-- **Universe Sector Selector**: Earth-616 Sacred Timeline, Earth-10005, Earth-92131, and more.
-- **Mobile Bottom-Sheet Drawer**: Full-featured filter experience accessible via a floating action trigger.
-
-### 📊 Watch Progress & Clearance Ranks
-
-- Track watched entries with local persistence and celebratory particle burst.
-- Dynamic clearance level updates from _Civilian Contact_ to _The Watcher_.
-
-### 📈 Stark-Tech Holo-Analytics
-
-- Releases grouped by decade and media format distribution charts.
-- Unified **Doomsday Emerald & Titanium Dark** palette with instant light/dark theme switching.
+- **Dashboard (`/`)** — Real-time completion overview (`Total Catalog`, `Watched`, `Remaining`, `In Progress`, percentage progress bar), pinned queue, Continue Watching, Recently Watched, Up Next in Chronology, upcoming announced releases spotlight (dynamically displaying the 2 remaining 2027 titles), and 9-era progress breakdown.
+- **Watchlist & Complete Catalog (`/watchlist`)** — Displays all **179 entries** with three layout modes (`list`, `compact`, `detailed`), normalized instant search (`title`, `yearLabel`, `universe`, `eraLabel`, `type`, `legacyTitles`, `tags`), multi-criteria filters (Watch Status, Era, Universe, In-Universe Decade, Media Format multi-select, Favorites Only, Release Status including composite `All Upcoming / Announced`), 8 sorting modes (`chronology-asc`/`desc`, `release-asc`/`desc`, `title-asc`/`desc`, `watched-recent`, `status`), bulk actions with confirmation modals, and responsive mobile/tablet Filter & Sort drawer.
+- **Chronological Timeline (`/timeline`)** — Groups filtered entries into their **9 canonical non-splitting Eras** (`Ancient` through `Multiverse Saga`) or Release Years with accurate per-group completion bars and span labels, preserving story chronology (`chronologyOrder`) independently from release order. *Logan* is placed directly before *Deadpool & Wolverine* (`#151`, `chronologyOrder: 1505`).
+- **Explore Canon (`/explore`)** — Discovery hub for browsing by 9 Canonical Eras, 23 Universes, 9 Media Formats, and quick presets (e.g., Unwatched, Announced Releases, Favorites).
+- **Content Detail Drawer (`DetailDrawer`)** — Full inspection and tracking per entry: Watch Status (`not_started` / `in_progress` / `completed`), Watch Date editor, Episode/Unit Progress note, 1–5 Star Rating, Favorite toggle, Watch-Later Queue pin, Personal Notes, and structured Release Metadata (`releaseDate`, precision badge, medium, region, verification status, safe `http:`/`https:` source URL guard, primary/secondary source attribution, and research notes).
+- **Theme System & Accessibility** — Light, dark, and system themes using WCAG 2.2 AA-tuned CSS custom property tokens (`Inter` self-hosted font via `@fontsource/inter`), 44px mobile touch targets, semantic accordion headings, and reduced-motion support.
+- **Persistence, Migration & Backup Engine** — Authoritative IndexedDB storage (`marvel-multiverse-tracker`, Dexie `v2`) across `progress`, `customEntries`, append-only `viewingEvents`, `queue`, `preferences`, and `meta`. Automatically migrates legacy `localStorage` `watchedItems` and `color-theme` idempotently without deleting legacy keys. Supports versioned JSON backups (`v3` export with FNV-1a integrity digest, `v2`/`v3` import, dry-run preview, field-preserving merge).
+- **Known Stubbed Routes (Documented Limitations):** `/statistics` (Phase 6 charts UI) and `/settings` (backup/export/preferences UI) currently render `FoundationStubPage` placeholders while underlying Dexie data, event logging, custom-entry CRUD, and backup APIs are implemented and tested in `src/db/`.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-- **HTML5 & Vanilla JavaScript** — Zero-dependency core application logic
-- **Tailwind CSS & Modern CSS3** — Doomsday Emerald & Titanium design system with CSS custom properties
-- **Chart.js** — Interactive analytical distribution charts
-- **Canvas Confetti** — Milestone celebration effects
+| Layer | Technology |
+| --- | --- |
+| UI & Routing | React 19, TypeScript (strict), React Router DOM v7 |
+| Styling & Components | Tailwind CSS v3, CSS design tokens, Radix UI primitives, Lucide React |
+| Client UI State | Zustand v5 (`useFilterStore`, `useUiStore`) |
+| Persistence & Validation | Dexie (IndexedDB wrapper) + Zod v4 (`CatalogEntrySchema`, `BackupPayloadSchema`, `SuppliedReleaseRecordSchema`) |
+| Tooling & Tests | Vite v6, ESLint, Prettier, Vitest + Testing Library + `fake-indexeddb` |
 
 ---
 
-## 🕹️ Quick Start & Deployment
+## Directory Structure
 
-```bash
-# Clone the repository
-git clone https://github.com/BonyKoshy/Marvel_Multiverse_Timeline.git
-
-# Navigate into project directory
-cd Marvel_Multiverse_Timeline
-
-# Serve locally using any static web server (e.g., VS Code Live Server, python http.server, or npx serve)
-python -m http.server 8000
+```text
+MCU/
+├── public/                        # Static SPA redirects and favicon
+├── src/
+│   ├── app/                       # App providers, router, CatalogDataProvider, ThemeProvider
+│   ├── components/
+│   │   ├── cards/                 # ContentCard (list/compact/detailed) & format visuals
+│   │   ├── drawers/               # DetailDrawer with metadata & progress editor
+│   │   ├── feedback/              # ConfirmDialog confirmation modal
+│   │   ├── filters/               # CatalogToolbar, FilterSheet, ActiveFilterChips
+│   │   ├── layout/                # AppShell, Sidebar, TopBar, BottomNav, nav config
+│   │   └── ui/                    # Reusable Radix/tokenized UI primitives
+│   ├── data/
+│   │   ├── catalog.ts             # Frozen 179-entry catalog + lookup maps + validation
+│   │   ├── eras.ts                # 9 canonical Eras
+│   │   ├── universes.ts           # 23 Universe definitions & groups
+│   │   ├── schemas.ts             # Zod domain & precision-aware release date schemas
+│   │   └── entries/               # 5 split chronological catalog data modules (179 total)
+│   ├── db/                        # Dexie v2 DB, migrations, repositories, backup v3, legacy migration
+│   ├── domain/                    # Pure selectors, lookup normalization, CSV/JSON enrichment
+│   ├── features/                  # DashboardPage, WatchlistPage, TimelinePage, ExplorePage, Stub
+│   ├── store/                     # Zustand stores (useFilterStore, useUiStore)
+│   ├── styles/                    # Design tokens (`tokens.css`) & Tailwind entry (`globals.css`)
+│   └── types/                     # Strict domain/UI/backup/progress interfaces
+├── scripts/                       # Legacy conversion & release metadata enrichment scripts
+├── tests/                         # Vitest unit, DB, migration, backup, enrichment & UI integration tests
+├── data.js                        # Preserved legacy baseline dataset (179 entries)
+└── PROJECT_AUDIT.md / PHASE_*     # Phase 0–4.5 audit, architecture, validation & implementation reports
 ```
 
-👉 **Live Deployment:** [marvelmultiversetimeline.netlify.app](https://marvelmultiversetimeline.netlify.app/)
+---
+
+## Development & Verification Commands
+
+```bash
+# Start local development server
+npm run dev
+
+# Run automated test suite (Vitest)
+npm test
+
+# Run strict TypeScript typecheck and ESLint
+npm run typecheck
+npm run lint
+
+# Build production bundle to dist/ and preview locally
+npm run build
+npm run preview
+```
 
 ---
 
-⚡ _Latverian Loom Directive:_ "All timelines collapse into the crucible. Prepare your chronological clearance before the Multiverse fractures."
+## Dataset & Persistence
+
+- **Catalog (`179` canonical entries):** Immutable metadata separated from user state, covering `9` Eras, `9` Media Formats, and `23` Universes, with `chronologyOrder` (`10..1780`) kept strictly independent from real-world release order (`1992-10-31` through `2027-12-17`: `173` exact dates, `6` month-only, `0` year-only; `172` verified, `5` estimated, `2` announced; `177` released, `2` confirmed upcoming). *Daredevil: Born Again (Season 3)* remains positioned before *Avengers: Doomsday* in story chronology (`1760 < 1770`). `Avengers: Doomsday` remains a standard released catalog entry (`id: "film-avengers-doomsday"`, `releaseDate: "2026-12-18"`, `verificationStatus: "verified"`).
+- **Persistence (`IndexedDB` via Dexie v2):** Database `marvel-multiverse-tracker` (`v2`) is the single authoritative store across `progress`, `customEntries`, append-only `viewingEvents`, `queue`, `preferences`, and `meta`. Legacy `localStorage.watchedItems` and `color-theme` remain read-only/untouched and auto-migrate idempotently; versioned JSON backups (`v3` export, `v2`/`v3` import) include integrity digests and field-preserving merges.
+
+---
+
+## Deployment
+
+This app is a static client-side Single Page Application (SPA) built to `dist/` with `npm run build` (`vite build`). Route-level code splitting is enabled for `/timeline`, `/explore`, and `/statistics`/`/settings` stubs. See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for hosting instructions, SPA rewrite rules (`public/_redirects`), and verification steps.

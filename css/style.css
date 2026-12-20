@@ -1,4 +1,4 @@
-/* css/style.css - Marvel Multiverse Holo-Database (Doomsday Edition) */
+/* css/style.css - Marvel Multiverse Holo-Database */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap");
 
 :root {
@@ -9,12 +9,12 @@
 
   /* Consistent Standardized Corner Radii */
   --radius-sm: 6px; /* Badges, checkboxes */
-  --radius-md: 8px; /* Buttons, inputs, selects, pills, digit cards */
+  --radius-md: 8px; /* Buttons, inputs, selects, pills */
   --radius-lg: 12px; /* Cards, headers, banners */
   --radius-xl: 16px; /* Modals, panels, drawers */
   --radius-full: 9999px; /* Round toggles, status pills */
 
-  /* Unified Single Palette: DOOMSDAY EMERALD & TITANIUM DARK */
+  /* Unified Single Palette: EMERALD & TITANIUM DARK */
   /* Light Theme */
   --bg-light: #f8fafc;
   --surface-light: #ffffff;
@@ -139,148 +139,7 @@ html.dark #background-pattern {
 }
 
 /* ==========================================================
-   1. DOOMSDAY POPUP MODAL & DOCK-TO-HEADER ANIMATION
-   ========================================================== */
-.doomsday-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 7, 14, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.doomsday-modal-backdrop.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.doomsday-modal-content {
-  background: linear-gradient(
-    135deg,
-    rgba(13, 19, 34, 0.98) 0%,
-    rgba(7, 10, 18, 0.99) 100%
-  );
-  border: 2px solid #10b981;
-  box-shadow:
-    0 0 50px rgba(16, 185, 129, 0.35),
-    inset 0 0 30px rgba(16, 185, 129, 0.08);
-  border-radius: var(--radius-xl);
-  max-width: 480px;
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  transform: scale(0.92) translateY(20px);
-  transition:
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.3s ease;
-  will-change: transform, opacity;
-}
-
-html:not(.dark) .doomsday-modal-content {
-  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-  border-color: #059669;
-  box-shadow: 0 10px 40px rgba(5, 150, 105, 0.25);
-}
-
-.doomsday-modal-backdrop.active .doomsday-modal-content {
-  transform: scale(1) translateY(0);
-}
-
-/* Smooth shrink-and-dock into the header pill */
-.doomsday-modal-content.docking {
-  transform: translate(var(--dock-x, 0), var(--dock-y, 0)) scale(0.12) !important;
-  opacity: 0 !important;
-  transition:
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.38s ease !important;
-  pointer-events: none !important;
-}
-
-/* Radar scanline on Doomsday popup */
-.doomsday-modal-content::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(16, 185, 129, 0.15),
-    transparent
-  );
-  animation: doomsday-scan 4s infinite linear;
-  pointer-events: none;
-}
-
-@keyframes doomsday-scan {
-  0% {
-    left: -60%;
-  }
-  100% {
-    left: 160%;
-  }
-}
-
-.doomsday-digit-card {
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.1);
-  border-radius: var(--radius-md);
-  padding: 0.5rem 0.25rem;
-  text-align: center;
-  min-width: 0;
-}
-
-@media (min-width: 400px) {
-  .doomsday-digit-card {
-    padding: 0.65rem 0.35rem;
-  }
-}
-
-html:not(.dark) .doomsday-digit-card {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(5, 150, 105, 0.35);
-}
-
-.doomsday-digit-val {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #10b981;
-  text-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
-  line-height: 1.15;
-  word-break: break-all;
-}
-
-@media (min-width: 400px) {
-  .doomsday-digit-val {
-    font-size: 1.45rem;
-  }
-}
-
-@media (min-width: 540px) {
-  .doomsday-digit-val {
-    font-size: 1.75rem;
-  }
-}
-
-html:not(.dark) .doomsday-digit-val {
-  color: #047857;
-  text-shadow: none;
-}
-
-/* ==========================================================
-   2. HEADER & STANDARDIZED ACTION BUTTONS
+   1. HEADER & STANDARDIZED ACTION BUTTONS
    ========================================================== */
 .main-header {
   background: var(--surface-glass-light);
@@ -294,7 +153,7 @@ html.dark .main-header {
   border-bottom: 1px solid var(--panel-border-dark);
 }
 
-/* Standardized Theme Toggle Button (Matches Doomsday Pill Height Exactly) */
+/* Standardized Header Action Button */
 .header-action-btn {
   width: 2.25rem;
   height: 2.25rem;
@@ -339,88 +198,9 @@ html:not(.dark) .header-action-btn.active {
   color: #047857;
 }
 
-/* Header Doomsday Trigger Pill */
-.doomsday-header-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0 0.85rem;
-  height: 2.25rem;
-  min-height: 2.25rem;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-radius: var(--radius-full);
-  color: #10b981;
-  font-family: var(--font-tech);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
-  flex-shrink: 0;
-  white-space: nowrap;
-  box-sizing: border-box;
-}
-
-html:not(.dark) .doomsday-header-pill {
-  background: rgba(5, 150, 105, 0.12);
-  border-color: rgba(5, 150, 105, 0.35);
-  color: #047857;
-  box-shadow: 0 0 8px rgba(5, 150, 105, 0.15);
-}
-
-.doomsday-header-pill:hover {
-  background: rgba(16, 185, 129, 0.22);
-  border-color: #10b981;
-  transform: translateY(-1px);
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
-}
-
-/* Dock-received glow ping when modal docks into pill */
-.doomsday-header-pill.dock-received {
-  animation: dock-ping 1s ease-out;
-}
-
-@keyframes dock-ping {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8);
-  }
-  40% {
-    transform: scale(1.12);
-    box-shadow: 0 0 25px 8px rgba(16, 185, 129, 0.6);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
-  }
-}
-
-.pulse-beacon {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radius-full);
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
-  animation: beacon-pulse 1.4s infinite ease-in-out;
-  flex-shrink: 0;
-}
-
-@keyframes beacon-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(0.7);
-    opacity: 0.4;
-  }
-}
 
 /* ==========================================================
-   3. PANELS, INPUTS & BUTTONS
+   2. PANELS, INPUTS & BUTTONS
    ========================================================== */
 .ui-panel {
   background: var(--surface-glass-light);
@@ -553,7 +333,7 @@ html:not(.dark) .media-pill.active {
 }
 
 /* ==========================================================
-   4. TIMELINE RAIL & CARDS (PIXEL-PERFECT ALIGNMENT)
+   3. TIMELINE RAIL & CARDS (PIXEL-PERFECT ALIGNMENT)
    ========================================================== */
 .timeline-rail {
   position: relative;
@@ -705,12 +485,6 @@ html.dark .timeline-card {
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.18);
 }
 
-/* Avengers: Doomsday Card Glow (Clean, No Bouncing Chip) */
-.timeline-card[data-title*="Doomsday"] {
-  border-color: #10b981;
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.32);
-  cursor: pointer;
-}
 
 /* Watched State */
 .timeline-card.watched {
@@ -798,7 +572,7 @@ html:not(.dark) .custom-checkbox:checked {
 }
 
 /* ==========================================================
-   5. MOBILE BOTTOM SHEET DRAWER
+   4. MOBILE BOTTOM SHEET DRAWER
    ========================================================== */
 .mobile-drawer-backdrop {
   position: fixed;
